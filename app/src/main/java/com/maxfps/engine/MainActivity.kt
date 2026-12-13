@@ -92,10 +92,10 @@ class MainActivity : Activity() {
             }
 
             // Subtle sky pulse to confirm live GPU rendering every frame
-            val pulse = 0.04f + 0.02f * sin(elapsed.toDouble()).toFloat()
+            val pulse = 0.04 + 0.02 * sin(elapsed.toDouble())
             renderer.clearOptions = renderer.clearOptions.apply {
                 clear = true
-                clearColor = floatArrayOf(0.04f, 0.07f + pulse, 0.14f + pulse, 1.0f)
+                clearColor = doubleArrayOf(0.04, 0.07 + pulse, 0.14 + pulse, 1.0)
             }
 
             if (uiHelper.isReadyToRender && swapChain != null) {
